@@ -1,0 +1,427 @@
+Absolutely! 🌸 Here’s a modern, beautiful one-file website promoting flower-made products, including all the features you listed: navigation bar, headers/footers, buttons, text, image (Unsplash), video, text fields, search and sorting, background images, and all the HTML, CSS, and JavaScript combined.
+
+**Just copy and paste this code into a new `.html` file to run it!**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bloom & Co. – Flower Made Products</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts for elegance -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-bg: url('https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1300&q=80');
+      --card-bg: rgba(255,255,255,0.92);
+      --primary: #a12a5b;
+      --accent: #ffb7c5;
+      --border-radius: 12px;
+      --dark: #363052;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background-image: var(--main-bg);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--dark);
+    }
+    header {
+      background: rgba(255, 255, 255, 0.90);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--primary);
+      letter-spacing: 2px;
+    }
+    .nav-links a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem 3rem 2rem;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.80) 50%, rgba(255,255,255,0.0));
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: 2rem;
+      max-width: 700px;
+    }
+    .hero .cta-btn {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      transition: background 0.2s;
+    }
+    .hero .cta-btn:hover { background: var(--accent); color: var(--dark);}
+    .search-sort {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0 1rem 0;
+      flex-wrap: wrap;
+    }
+    .search-sort input, .search-sort select {
+      padding: 0.6rem;
+      border-radius: var(--border-radius);
+      border: 1px solid #e0e0e0;
+      font-size: 1rem;
+      outline: none;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 3rem auto;
+      justify-content: center;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      transition: transform 0.2s;
+    }
+    .product-card:hover { transform: translateY(-5px) scale(1.025);}
+    .product-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #eee;
+    }
+    .product-info {
+      padding: 1rem 1.2rem 0 1.2rem;
+      flex: 1;
+    }
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    .product-desc {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: #555;
+      min-height: 44px;
+    }
+    .product-price {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .buy-btn {
+      background: var(--accent);
+      color: var(--dark);
+      border: none;
+      border-radius: var(--border-radius);
+      font-weight: bold;
+      padding: 0.6rem 1.5rem;
+      margin: 0 0 1.1rem 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: var(--shadow);
+      font-size: 1rem;
+    }
+    .buy-btn:hover { background: var(--primary); color: #fff;}
+    .video-section {
+      background: rgba(255,255,255,0.87);
+      margin: 2rem auto;
+      padding: 2rem 1rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      max-width: 820px;
+      text-align: center;
+    }
+    .video-section h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .footer {
+      background: rgba(255,255,255,0.96);
+      padding: 1.8rem 0 1.2rem 0;
+      text-align: center;
+      color: #777;
+      font-size: 0.97rem;
+      margin-top: 2rem;
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      box-shadow: var(--shadow);
+      max-width: 100vw;
+    }
+    .contact-section {
+      background: rgba(255,255,255,0.92);
+      padding: 2.2rem 1.5rem 1rem 1.5rem;
+      border-radius: var(--border-radius);
+      max-width: 600px;
+      box-shadow: var(--shadow);
+    }
+    .contact-section h2 {
+      color: var(--primary);
+      margin-bottom: 1.1rem;
+      text-align: center;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-form label {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    .contact-form input, .contact-form textarea {
+      padding: 0.65rem;
+      border-radius: var(--border-radius);
+      border: 1px solid #d4d3df;
+      resize: vertical;
+      font-size: 1rem;
+    }
+    .contact-form textarea { min-height: 80px; }
+    .contact-form button {
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      border-radius: var(--border-radius);
+      padding: 0.65rem 1.5rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top:0.5rem;
+      align-self: flex-end;
+    }
+    .contact-form button:hover { background: var(--accent); color: var(--dark);}
+    @media (max-width: 750px) {
+      nav { flex-direction: column; gap: 1rem; }
+      .products { gap: 1.1rem; }
+      .product-card { width: 95vw;}
+      .video-section iframe { width: 95vw !important; height: 200px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <span class="logo">🌸 Bloom & Co.</span>
+      <div class="nav-links">
+        <a href="#products">Shop</a>
+        <a href="#inspire">Inspire</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Nature's Beauty, Crafted by Hand</h1>
+    <p>
+      Discover a curated collection of unique flower-made products—perfect for gifts, home, or a self-care treat.
+      Every piece is eco-friendly, artisan-crafted, and supports small-scale growers. 🌿✨
+    </p>
+    <button class="cta-btn" onclick="window.scrollTo(0, document.getElementById('products').offsetTop - 70);">Shop Now</button>
+  </section>
+  
+  <section class="search-sort">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <select id="sortSelect">
+      <option value="default">Sort By</option>
+      <option value="name">Name (A-Z)</option>
+      <option value="priceLow">Price: Low to High</option>
+      <option value="priceHigh">Price: High to Low</option>
+    </select>
+  </section>
+
+  <section id="products" class="products">
+    <!-- JS will populate products here -->
+  </section>
+
+  <section id="inspire" class="video-section">
+    <h2>Our Story & Inspiration</h2>
+    <p>
+      The journey behind Bloom & Co. – from wild fields to stunning flower-made creations. Get inspired to bring the outdoors in!
+    </p>
+    <iframe width="720" height="405" src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=FlowersForever&autoplay=0"
+      title="Bloom & Co Video Story" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2>Contact Us</h2>
+    <form class="contact-form" id="contactForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" required autocomplete="off">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required autocomplete="off">
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required></textarea>
+
+      <button type="submit">Send Message</button>
+      <span id="msgStatus" style="font-size:0.98rem; display:none; margin-top:0.2rem; color:green;"></span>
+    </form>
+  </section>
+  
+  <footer class="footer">
+    <div>
+      &copy; <span id="year"></span> Bloom & Co. | Crafted with love and flowers 🌺
+    </div>
+  </footer>
+  
+  <script>
+    // Product Data
+    const PRODUCT_DATA = [
+      {
+        name: "Pressed Flower Journal",
+        desc: "A handmade journal with real pressed wildflowers on its cover. 100% recycled paper.",
+        price: 24.99,
+        image: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        name: "Dried Lavender Sachet",
+        desc: "Soothing dried lavender in a cotton pouch. Perfect for closets & drawers.",
+        price: 8.49,
+        image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        name: "Flower Petal Soap Set",
+        desc: "Gentle, lightly-scented soaps hand molded with organic rose and calendula petals.",
+        price: 19.50,
+        image: "https://images.unsplash.com/photo-1465101178521-c1a9136a3a8b?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        name: "Floral Tealight Pack",
+        desc: "Set of 6 beeswax tealights with dried chamomile & marigold blossoms.",
+        price: 12.00,
+        image: "https://images.unsplash.com/photo-1518215831766-fb316c0763f1?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        name: "Rose Resin Pendant",
+        desc: "Delicate resin pendant preserving a garden rose. Adjustable 24\" cord.",
+        price: 32.00,
+        image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        name: "Sunflower Wall Art",
+        desc: "Rustic wooden wall decor with layered pressed sunflowers on linen canvas.",
+        price: 44.99,
+        image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=400&q=80"
+      }
+    ];
+
+    // Initial Render
+    const productsContainer = document.querySelector('#products');
+    const searchInput = document.querySelector('#searchInput');
+    const sortSelect = document.querySelector('#sortSelect');
+
+    function renderProducts(products) {
+      productsContainer.innerHTML = '';
+      if (products.length === 0) {
+        productsContainer.innerHTML = "<div style='font-size:1.15rem;padding:2rem;opacity:0.7;'>No flower products found.</div>";
+        return;
+      }
+      products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = "product-card";
+        card.innerHTML = `
+          <img class="product-image" src="${product.image}" alt="${product.name}">
+          <div class="product-info">
+            <div class="product-title">${product.name}</div>
+            <div class="product-desc">${product.desc}</div>
+            <div class="product-price">$${product.price.toFixed(2)}</div>
+          </div>
+          <button class="buy-btn" onclick="alert('Thank you for your interest in ${product.name}! Please contact us to order.')">Buy Now</button>
+        `;
+        productsContainer.appendChild(card);
+      });
+    }
+    // Filtering and sorting logic
+    function filterAndSortProducts() {
+      let filtered = [...PRODUCT_DATA];
+      const query = searchInput.value.trim().toLowerCase();
+      if (query) {
+        filtered = filtered.filter(p =>
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query)
+        );
+      }
+      const sortVal = sortSelect.value;
+      if (sortVal === "name") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortVal === "priceLow") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === "priceHigh") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+      renderProducts(filtered);
+    }
+    searchInput.addEventListener('input', filterAndSortProducts);
+    sortSelect.addEventListener('change', filterAndSortProducts);
+
+    // Footer year auto-update
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form handler
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('msgStatus').style.display = 'inline-block';
+      document.getElementById('msgStatus').style.color = "green";
+      document.getElementById('msgStatus').textContent = "Thank you for reaching out! 🌸 We'll get back to you soon.";
+      this.reset();
+      setTimeout(() => { document.getElementById('msgStatus').style.display = 'none'; }, 3800);
+    });
+
+    // Initial page products
+    renderProducts(PRODUCT_DATA);
+  </script>
+</body>
+</html>
+      margin: 2rem auto 2.5rem auto;
